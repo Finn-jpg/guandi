@@ -49,7 +49,7 @@ function Dashboard({ data }: { data: Snapshot }) {
         <span>刷新于 {format.format(new Date(data.at))} · 北京时间</span>
         <span>生产与预览共库，无法拆分</span>
       </section>
-      <div className="ad-range">
+      <div className="guandi-admin-range">
         <div>
           <h1>运营概览</h1>
           <p>
@@ -72,7 +72,7 @@ function Dashboard({ data }: { data: Snapshot }) {
           ))}
         </div>
       </div>
-      <section className="ad-stats" aria-label="选择趋势指标">
+      <section className="guandi-admin-stats" aria-label="选择趋势指标">
         {metrics.map((key) => (
           <button key={key} aria-pressed={metric === key} onClick={() => selectMetric(key)}>
             <span>{labels[key]}</span>
@@ -83,8 +83,8 @@ function Dashboard({ data }: { data: Snapshot }) {
           </button>
         ))}
       </section>
-      <section className="ad-panel">
-        <div className="ad-range">
+      <section className="guandi-admin-panel">
+        <div className="guandi-admin-range">
           <h2>{labels[metric]}趋势</h2>
           <span>
             {period === 'all'
@@ -99,17 +99,17 @@ function Dashboard({ data }: { data: Snapshot }) {
         </div>
         {point && trend.some((d) => d[metric] !== null) ? (
           <>
-            <p className="ad-focus">
+            <p className="guandi-admin-focus">
               {point.k} {point.k === today ? '（未完）' : ''}　{labels[metric]}{' '}
               <b>{count(point[metric])}</b>
             </p>
             <div
-              className="ad-scroll"
+              className="guandi-admin-scroll"
               ref={(node) => {
                 if (node && !focus) node.scrollLeft = node.scrollWidth
               }}
             >
-              <div className="ad-chart" style={{ minWidth: trend.length * 29 }}>
+              <div className="guandi-admin-chart" style={{ minWidth: trend.length * 29 }}>
                 {trend.map(({ k, [metric]: n }, idx) => (
                   <button
                     key={k}
@@ -140,15 +140,15 @@ function Dashboard({ data }: { data: Snapshot }) {
             </div>
           </>
         ) : (
-          <p className="ad-focus">暂无数据，该时段没有对应来源记录。</p>
+          <p className="guandi-admin-focus">暂无数据，该时段没有对应来源记录。</p>
         )}
-        <p className="ad-note">
+        <p className="guandi-admin-note">
           选择上方指标切换趋势，点按柱形查看数值。斜纹表示今日，横线表示该日缺少对应来源记录。
         </p>
       </section>
-      <section className="ad-panel">
+      <section className="guandi-admin-panel">
         <h2>每日明细</h2>
-        <div className="ad-scroll ad-table">
+        <div className="guandi-admin-scroll guandi-admin-table">
           <table>
             <thead>
               <tr>
@@ -176,11 +176,11 @@ function Dashboard({ data }: { data: Snapshot }) {
             </tbody>
           </table>
         </div>
-        <p className="ad-note">
+        <p className="guandi-admin-note">
           * 今日未结束。各时段分别去重，逐日数值相加可能重复计算同一访客或会话。
         </p>
       </section>
-      <section className="ad-panel ad-info">
+      <section className="guandi-admin-panel guandi-admin-info">
         <h2>统计口径与运行状态</h2>
         <p>
           访客按同源浏览器标识统计，清除缓存、换设备可能重复计数。新增按首次建档时间统计，补录求签时也可能建档。
@@ -270,7 +270,7 @@ function Admin() {
   return (
     <main className="admin">
       <header>
-        <span className="seal">關</span>关帝圣签 <span className="ad-sub">管理后台</span>
+        <span className="seal">關</span>关帝圣签 <span className="guandi-admin-sub">管理后台</span>
         {(data || offline) && (
           <nav>
             <button disabled={busy} onClick={() => request('read')}>
@@ -285,8 +285,8 @@ function Admin() {
       {data ? (
         <Dashboard data={data} />
       ) : (
-        <div className="ad-center">
-          <form method="post" onSubmit={login} className="ad-panel">
+        <div className="guandi-admin-center">
+          <form method="post" onSubmit={login} className="guandi-admin-panel">
             <svg viewBox="0 0 400 95" aria-hidden="true">
               <circle fill="var(--color-cinnabar)" cx="294" cy="38" r="24" />
               <path
