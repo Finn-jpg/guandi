@@ -1,7 +1,7 @@
 {
   "name": "guandi-lingqian",
   "private": true,
-  "version": "0.7.0",
+  "version": "0.8.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "scrape": "node scripts/scrape.mjs",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "test": "node --experimental-strip-types --test scripts/admin.test.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.108.1",
@@ -18,6 +19,7 @@
     "react-dom": "^18.3.1"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "^0.6.4",
     "@tailwindcss/vite": "^4.0.0",
     "@types/node": "^25.9.3",
     "@types/react": "^18.3.12",

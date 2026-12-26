@@ -78,7 +78,8 @@
 | `ai_interpretations` | AI 解签(intake jsonb) | `log_ai_interpretation` · `ai_interpret_count_today`(每日封顶) | 004 |
 
 - 分析视图(003,只读角色 `metabase_ro` 供 Metabase):`daily_active`、`analytics_daily` / `_retention` / `_funnel` / `_trigger(_overall)`。
-- 迁移清单:001 init · 002 events · 003 analytics · 004 ai_interpret。
+- 迁移清单:001 init · 002 events · 003 analytics · 004 ai_interpret · 005 admin_metrics。
+- 管理后台：独立入口 `/admin` → `api/admin.ts` → Supabase Auth 和只读聚合 `public.admin_metrics()`。005 的 `guandi_private.admins` 仅存明确授权的 Auth UID，默认空。操作见 [ADMIN.md](ADMIN.md)。不新增前台事件。
 - 环境变量(Vercel):`AI_API_KEY`(机密)、`AI_BASE_URL`、`AI_MODEL`(默认智谱 GLM);`SUPABASE_URL/ANON` 有硬编码兜底。
 - 每日上限 **3 次**:前端 `dailyLimit.ts`(localStorage 软限)+ 服务端 `ai_interpret_count_today`(硬封顶,防刷 AI)。
 
